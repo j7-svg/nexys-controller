@@ -42,7 +42,7 @@ Part of my Nexys A7 controller. The design counts ticks of the 100 MHz board clo
 
 ## The circuit
 
-![Schematic with a comment for each block](stage2_clock_divider/schematic-explained.png)
+![schematic-explained](stage2_clock_divider/schematic-explained.png)
 
 ## Problem and fix
 
