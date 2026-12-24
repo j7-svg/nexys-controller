@@ -248,7 +248,7 @@ All eight digits share the same segment wires. If every digit were on, they woul
 
 This is the Vivado schematic of my Verilog, with each part labelled.
 
-![Labelled schematic of the display circuit](images/schematic-labelled.png)
+![Labelled schematic of the display circuit](stage3_7segement/schematic-labelled.png)
 
 | No. | Part | What it does | Why it is connected |
 | --- | --- | --- | --- |
@@ -263,7 +263,7 @@ This is the Vivado schematic of my Verilog, with each part labelled.
 
 ## The simulation
 
-![Labelled simulation waveform](images/waveform-labelled.png)
+![Labelled simulation waveform](stage3_7segement/waveform-labelled.png)
 
 - `an` has one 0 at a time, so one digit is on at a time.
 - `seg` changes with it, so each digit gets its own letter.
