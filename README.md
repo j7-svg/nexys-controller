@@ -8,7 +8,7 @@ This stage gets the Nexys A7 board and an empty Vivado project ready. No Verilog
 
 ## Where this fits in the project
 
-![System design: Nexys A7 as SPI leader, PYNQ-Z2 as SPI follower](01-system-design.png)
+![System design: Nexys A7 as SPI leader, PYNQ-Z2 as SPI follower](stage0_fpga_setup/01-system-design.png)
 
 This is the planned design for the full project:
 
@@ -26,7 +26,7 @@ This repository covers the Nexys A7 side.
 
 ## Part 1: Set up the board
 
-![Nexys A7 with each jumper and connector labelled](02-board-setup.png)
+![Nexys A7 with each jumper and connector labelled](stage0_fpga_setup/02-board-setup.png)
 
 | No. | Part | Setting | Why |
 | --- | --- | --- | --- |
@@ -45,32 +45,32 @@ The `.xdc` file links the names in the Verilog code to the real pins on the boar
 1. Open the [pin file on Digilent's GitHub](https://github.com/Digilent/digilent-xdc/blob/master/Nexys-A7-100T-Master.xdc).
 2. Download it and save it in the FPGA folder.
 
-![Nexys A7 pin file on GitHub](03-pin-file.png)
+![Nexys A7 pin file on GitHub](stage0_fpga_setup/03-pin-file.png)
 
 ## Part 3: Create the Vivado project
 
 1. Open Vivado and click **Create Project**, then **Next**.
 2. Enter the project name and location. Keep **Create project subdirectory** ticked. Click **Next**.
 
-   ![Project name and location](04-project-name.png)
+   ![Project name and location](stage0_fpga_setup/04-project-name.png)
 
 3. Select **RTL Project** and tick **Do not specify sources at this time**. Click **Next**.
 
-   ![Project type](05-project-type.png)
+   ![Project type](stage0_fpga_setup/05-project-type.png)
 
 4. In the **Parts** tab, search for `xc7a100tcsg324-1`. Select the row and click **Next**.
 
    If it shows 0 matches, see "Part not found" below.
 
-   ![Choosing the part](06-choose-part.png)
+   ![Choosing the part](stage0_fpga_setup/06-choose-part.png)
 
 5. Check that the summary shows Artix-7 and `xc7a100tcsg324-1`. Click **Finish**.
 
-   ![Project summary](07-summary.png)
+   ![Project summary](stage0_fpga_setup/07-summary.png)
 
 6. The empty project opens, ready for Stage 1.
 
-   ![Empty Vivado project](08-project-ready.png)
+   ![Empty Vivado project](stage0_fpga_setup/08-project-ready.png)
 
 ## Problems and fixes
 
@@ -82,13 +82,13 @@ The `.xdc` file links the names in the Verilog code to the real pins on the boar
 
 ### Part not found
 
-![Part search with 0 matches](09-part-missing.png)
+![Part search with 0 matches](stage0_fpga_setup/09-part-missing.png)
 
 1. In the Vivado main window, click **Help**, then **Add Design Tools or Devices**.
 2. Sign in with your AMD account.
 3. Under **Devices**, then **7 Series**, tick **Artix-7 FPGAs**. Click **Next** and finish the install. The download was about 9.3 GB.
 
-   ![Adding Artix-7 in the installer](10-add-artix7.png)
+   ![Adding Artix-7 in the installer](stage0_fpga_setup/10-add-artix7.png)
 
 4. Restart Vivado and search for the part again.
 
