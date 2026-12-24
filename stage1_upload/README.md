@@ -24,7 +24,7 @@ endmodule
 
 This is the Vivado schematic of the code, with each part labelled.
 
-![Labelled schematic: 16 switches joined by wires to 16 LEDs](images/schematic-labelled.png)
+![Labelled schematic: 16 switches joined by wires to 16 LEDs](schematic-labelled.png)
 
 | No. | Part | What it does | Why it is connected |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ For example, `SW[0]` is pin J15 and `LED[0]` is pin H17. The names must match th
 
 ## Result on the board
 
-![Nexys A7 with all 16 LEDs on, with labels](images/board-labelled.jpg)
+![Nexys A7 with all 16 LEDs on, with labels](board-labelled.jpg)
 
 | No. | What you see | What it means |
 | --- | --- | --- |
