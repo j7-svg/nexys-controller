@@ -5,6 +5,8 @@
 - Wrote top.v: 16 switches drive 16 LEDs (assign LED = SW)
 - Uncommented the SW and LED lines in Nexys-A7-100T-Master.xdc
 
+![Board_working](stage1_upload/board_working.jpeg)
+
 ## What I changed from the book's code (and why)
 - Listing 4.6 targets the Basys 3; I used the Nexys A7 part and pin file
 
