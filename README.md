@@ -1,4 +1,4 @@
-# nexys-controller - stage 1
+# nexys-controller - stage 1 - switches to LEDs
 
 ## What I did
 - Created an RTL project for xc7a100tcsg324-1 in Vivado 2026.1
