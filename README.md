@@ -281,6 +281,16 @@ This is the Vivado schematic of my Verilog, with each part labelled.
 - Digit 0 is on the right. The letters appear as d, A, O, L in time, but read **LOAd** from left to right.
 - The simulation uses 4 ticks per digit (40 ns) to keep it short. The board uses 100,000 ticks (1 ms).
 
+## Result on the board
+
+![Nexys A7 showing LOAd on the right-hand four digits, with labels](stage3_7segement/board-labelled.jpg)
+
+| No. | What you see | What it means |
+| --- | --- | --- |
+| 1 | Green DONE LED | The FPGA has loaded the design |
+| 2 | LOAd on the right-hand four digits | The four letters look steady, even though only one digit is lit at a time |
+| 3 | Left-hand four digits are blank | Digits 4 to 7 get the blank pattern `1111111` |
+
 ## Letter patterns
 
 The bits are in the order `g f e d c b a`. 0 = lit, 1 = off.
