@@ -44,7 +44,7 @@ This is the Vivado schematic of my Verilog, with each part labelled.
 | 2 | LOAd on the right-hand four digits | The four letters look steady, even though only one digit is lit at a time |
 | 3 | Left-hand four digits are blank | Digits 4 to 7 get the blank pattern `1111111` |
 
-![Nexys A7 showing LOAd on the right-hand four digits, with labels](stage3_7segement/board-labelled.jpg)
+![Nexys A7 showing LOAd on the right-hand four digits, with labels](board-labelled.jpg)
 
 ## Letter patterns
 
