@@ -40,7 +40,7 @@ Part of my Nexys A7 controller. The design counts ticks of the 100 MHz board clo
 
 ## The circuit
 
-![Schematic with a comment for each block](schematic-explained.png)
+![Schematic with a comment for each block](stage1_upload/schematic-explained.png)
 
 ## Problem and fix
 
@@ -50,11 +50,11 @@ Part of my Nexys A7 controller. The design counts ticks of the 100 MHz board clo
 
 **Before the fix:** `count` wraps at 3 and `led[0]` stays flat.
 
-![Waveform before the fix](waveform-before-fix.png)
+![Waveform before the fix](stage1_upload/waveform-before-fix.png)
 
 **After the fix:** `led[0]` changes every 50 ns (5 ticks × 10 ns).
 
-![Waveform after the fix](waveform-after-fix.png)
+![Waveform after the fix](stage1_upload/waveform-after-fix.png)
 
 ## Results
 
