@@ -10,6 +10,113 @@ This stage shows the word **LOAd** on the right-hand four digits of the Nexys A7
 
 All eight digits share the same segment wires. If every digit were on, they would all show the same letter. So the design lights **one digit at a time**, for 1 ms each. This is too fast to see, so the word looks steady.
 
+## The code
+
+There are two design files. `top.v` is the main one, and it uses `letters.v` inside it.
+
+### `letters.v`: turn a letter code into segments
+
+```verilog
+module letters(
+    input  wire [2:0] code,     // which letter?
+    output reg  [6:0] seg       // {g,f,e,d,c,b,a}, 0 = lit
+);
+    always @(*) begin
+        case (code)
+            3'd1:    seg = 7'b1000111;   // L
+            3'd2:    seg = 7'b1000000;   // O
+            3'd3:    seg = 7'b0001000;   // A
+            3'd4:    seg = 7'b0100001;   // d
+            default: seg = 7'b1111111;   // blank: every segment off
+        endcase
+    end
+
+endmodule
+```
+
+`top.v` sends it a letter code, and it sends back the 7 segments to light. It has no clock, so the segments change as soon as the code changes.
+
+
+### `top.v`: move through the digits and pick each letter
+
+```verilog
+//Part A: ports, counter and digit number
+module top #(parameter TICKS = 100_000) (      // ticks in 1 ms
+    input  wire       CLK100MHZ,
+    output wire       CA, CB, CC, CD, CE, CF, CG, DP,
+    output wire [7:0] AN
+);
+    reg [16:0] count = 0;
+    reg [2:0]  digit = 0;                       // 0 = right-hand digit
+
+    always @(posedge CLK100MHZ) begin
+        if (count == TICKS-1) begin
+            count <= 0;                      // start again
+            digit <= digit + 1;              // move to the next digit
+        end else begin
+            count <= count + 1;              // one more tick
+        end
+    end
+
+//Part B: which letter goes on this digit?
+reg [2:0] code;
+    always @(*) begin
+        case (digit)
+            3'd3:    code = 3'd1;   // L
+            3'd2:    code = 3'd2;   // O
+            3'd1:    code = 3'd3;   // A
+            3'd0:    code = 3'd4;   // d
+            default: code = 3'd0;    // blank
+        endcase
+    end
+
+//Part C: connect to the display
+    wire [6:0] seg;
+    letters u_letters (.code(code), .seg(seg));
+
+    assign {CG, CF, CE, CD, CC, CB, CA} = seg;
+    assign DP = 1'b1;                          // decimal point off
+    assign AN = ~(8'b0000_0001 << digit);       // one 0 picks one digit
+
+endmodule
+```
+
+| Part | What it does |
+| --- | --- |
+| A | Waits 1 ms, then moves to the next digit |
+| B | Picks the letter for that digit |
+| C | Sends the letter shape to the segments and switches on one digit |
+
+## The pin file
+
+These are the 18 lines I switched on in `Nexys-A7-100T-Master.xdc`:
+
+```tcl
+## Clock
+set_property -dict { PACKAGE_PIN E3    IOSTANDARD LVCMOS33 } [get_ports { CLK100MHZ }];
+create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports {CLK100MHZ}];
+
+## Segments and decimal point
+set_property -dict { PACKAGE_PIN T10   IOSTANDARD LVCMOS33 } [get_ports { CA }];
+set_property -dict { PACKAGE_PIN R10   IOSTANDARD LVCMOS33 } [get_ports { CB }];
+set_property -dict { PACKAGE_PIN K16   IOSTANDARD LVCMOS33 } [get_ports { CC }];
+set_property -dict { PACKAGE_PIN K13   IOSTANDARD LVCMOS33 } [get_ports { CD }];
+set_property -dict { PACKAGE_PIN P15   IOSTANDARD LVCMOS33 } [get_ports { CE }];
+set_property -dict { PACKAGE_PIN T11   IOSTANDARD LVCMOS33 } [get_ports { CF }];
+set_property -dict { PACKAGE_PIN L18   IOSTANDARD LVCMOS33 } [get_ports { CG }];
+set_property -dict { PACKAGE_PIN H15   IOSTANDARD LVCMOS33 } [get_ports { DP }];
+
+## Digit enables
+set_property -dict { PACKAGE_PIN J17   IOSTANDARD LVCMOS33 } [get_ports { AN[0] }];
+set_property -dict { PACKAGE_PIN J18   IOSTANDARD LVCMOS33 } [get_ports { AN[1] }];
+set_property -dict { PACKAGE_PIN T9    IOSTANDARD LVCMOS33 } [get_ports { AN[2] }];
+set_property -dict { PACKAGE_PIN J14   IOSTANDARD LVCMOS33 } [get_ports { AN[3] }];
+set_property -dict { PACKAGE_PIN P14   IOSTANDARD LVCMOS33 } [get_ports { AN[4] }];
+set_property -dict { PACKAGE_PIN T14   IOSTANDARD LVCMOS33 } [get_ports { AN[5] }];
+set_property -dict { PACKAGE_PIN K2    IOSTANDARD LVCMOS33 } [get_ports { AN[6] }];
+set_property -dict { PACKAGE_PIN U13   IOSTANDARD LVCMOS33 } [get_ports { AN[7] }];
+```
+
 ## The circuit
 
 This is the Vivado schematic of my Verilog, with each part labelled.
@@ -26,6 +133,40 @@ This is the Vivado schematic of my Verilog, with each part labelled.
 | 6 | `letters.v` | Turns the letter code into 7 segments | Drives the shared segment pins |
 | 7 | Pick one digit | Sets one bit of `AN` to 0 | 0 means on, so only one digit lights |
 | 8 | Display pins | CA to CG, DP and AN | Connect to the real display through the `.xdc` file |
+
+
+## The simulation code
+
+### `tp_top.v`: watch one digit light at a time
+
+```verilog
+`timescale 1ns / 1ps
+
+module tp_top;
+
+    reg  clk = 0;
+    wire [6:0] seg;
+    wire       dp;
+    wire [7:0] an;
+
+    always #5 clk = ~clk;               // 10 ns period
+
+    top #(.TICKS(4)) uut (              // use 4, a tiny number
+        .CLK100MHZ(clk), .DP(dp), .AN(an),
+        .CA(seg[0]), .CB(seg[1]), .CC(seg[2]), .CD(seg[3]),
+        .CE(seg[4]), .CF(seg[5]), .CG(seg[6])
+    );
+
+    initial #700 $finish;                // about two full loops
+endmodule
+```
+
+| Part of the code | What it does |
+| --- | --- |
+| `.TICKS(4)` | Uses 4 ticks per digit instead of 100,000 |
+| `.CA(seg[0])` to `.CG(seg[6])` | Joins the 7 segment pins into one signal, `seg`, that is easy to read |
+| `an` | Shows which digit is on |
+| `#700 $finish` | Stops after 700 ns, about two loops of all 8 digits |
 
 ## The simulation
 
@@ -87,9 +228,4 @@ Stage 4: use the centre button (BTNC) and a state machine to change the word.
 ## Reference
 
 C. Ünsalan and B. Tar, *Digital System Design with FPGA: Implementation Using Verilog and VHDL*. New York, NY, USA: McGraw-Hill Education, 2017.
-
-
-
-
-
 The labels on the pictures were added with the help of AI.
