@@ -20,6 +20,81 @@ Part of my Nexys A7 controller. The design counts ticks of the 100 MHz board clo
 - The counter runs from 0 to 49,999,999
 - 2^26 = 67,108,864 is the first power of two that is big enough, so the counter is 26 bits: `[25:0]`
 
+## The code
+
+### `top.v`: blink LED0 once per second
+
+```verilog
+module top #(parameter HALF = 50_000_000) (   // ticks in half a blink
+    input  wire CLK100MHZ,    // 100 x 10^6 = 100 million ticks a second
+    output reg  [1:0] LED = 2'b00   // 2 LEDs, both start off
+    //The LED must remember if it's on or off between ticks as we are using reg instead of wire. 
+    );
+    
+    reg [25:0] count = 0;//this is the counter, starting at 0, the memory that holds the current count. 
+
+    always @(posedge CLK100MHZ) begin
+        if (count == HALF - 1) begin
+            count  <= 0;                  // start counting again
+            LED[0] <= ~LED[0];            // toggle the LED
+        end else begin
+            count  <= count + 1;          // one more tick
+        end
+    end
+
+endmodule
+```
+
+| Part of the code | What it does |
+| --- | --- |
+| `HALF` | Number of clock ticks in half a second |
+| `count` | Remembers how many ticks have passed (26 bits) |
+| `count == HALF - 1` | Checks if half a second is up |
+| `count <= 0` | Starts counting again |
+| `LED[0] <= ~LED[0]` | Flips the LED: on to off, or off to on |
+
+## The simulation code
+
+### `testBench_clk.v`: test the blink without the board
+
+```verilog
+`timescale 1ns / 1ps
+
+module testBench_clk;
+    reg clk = 0;
+    wire [1:0] led;
+
+    always #5 clk = ~clk;                 // half of a 10 ns period
+
+    top #(.HALF(5)) uut (.CLK100MHZ(clk), .LED(led));   // tiny HALF for simulation
+
+    initial #500 $finish;                 // stop after 500 ns
+endmodule
+```
+
+| Part of the code | What it does |
+| --- | --- |
+| `always #5 clk = ~clk` | Makes a pretend 100 MHz clock: 5 ns low, 5 ns high |
+| `.HALF(5)` | Uses 5 ticks instead of 50,000,000, so the simulation is short |
+| `uut` | "Unit under test": my real `top.v` |
+| `#500 $finish` | Stops after 500 ns |
+
+**Expected result:** `led[0]` flips every 50 ns (5 ticks x 10 ns).
+
+## The pin file
+
+These are the 4 lines I switched on in `Nexys-A7-100T-Master.xdc`:
+
+```tcl
+set_property -dict { PACKAGE_PIN E3    IOSTANDARD LVCMOS33 } [get_ports { CLK100MHZ }];
+create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports {CLK100MHZ}];
+set_property -dict { PACKAGE_PIN H17   IOSTANDARD LVCMOS33 } [get_ports { LED[0] }];
+set_property -dict { PACKAGE_PIN K15   IOSTANDARD LVCMOS33 } [get_ports { LED[1] }];
+```
+
+- The first line says where the clock enters the chip (pin E3).
+- `create_clock` tells Vivado the clock period is 10 ns, so it can check the timing.
+
 ## The circuit
 
 ![Schematic with a comment for each block](clock_divider_schematic.png)
