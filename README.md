@@ -237,6 +237,8 @@ Part of my Nexys A7 controller. The design counts ticks of the 100 MHz board clo
 | LUTs | | ___ |
 | Timing (WNS) | Above 0 ns | ___ ns |
 
+![clock_divider_video](stage2_clock_divider/clock_divider_video.MOV)
+
 ## What I changed from the book, and why
 
 - The book's Listing 10.17 divides by 2, 4 and 8. Mine counts to an exact number, to get exactly 1 Hz.
