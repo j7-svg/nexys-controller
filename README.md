@@ -237,7 +237,7 @@ Part of my Nexys A7 controller. The design counts ticks of the 100 MHz board clo
 | LUTs | | ___ |
 | Timing (WNS) | Above 0 ns | ___ ns |
 
-![clock_divider_video](stage2_clock_divider/clock_divider_video.MOV)
+![clock_divider_video](stage2_clock_divider/clock-divider-video.MOV)
 
 ## What I changed from the book, and why
 
