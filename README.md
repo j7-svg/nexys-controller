@@ -68,6 +68,13 @@ Part of my Nexys A7 controller. The design counts ticks of the 100 MHz board clo
 | LUTs | | ___ |
 | Timing (WNS) | Above 0 ns | ___ ns |
 
+An demo of the following: 
+
+
+https://github.com/user-attachments/assets/871c4b57-5464-479e-98cc-7de5283584fa
+
+
+
 ## What I changed from the book, and why
 
 - The book's Listing 10.17 divides by 2, 4 and 8. Mine counts to an exact number, to get exactly 1 Hz.
