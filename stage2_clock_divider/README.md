@@ -129,7 +129,9 @@ set_property -dict { PACKAGE_PIN K15   IOSTANDARD LVCMOS33 } [get_ports { LED[1]
 - `HALF` is a parameter, so the simulation can use a small number.
 - I used the Nexys A7 clock pin (E3) instead of the book's board.
 
-[Open Stage 3](stage3_7segement/README.md) 
+| Stage | What it does | Full details |
+| --- | --- | --- |
+| 3 | Shows LOAd on the 7-segment display | [Open Stage 3](stage3_7segement/README.md) |
 
 ## Sources and help
 
