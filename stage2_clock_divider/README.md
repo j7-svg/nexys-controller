@@ -123,6 +123,8 @@ set_property -dict { PACKAGE_PIN K15   IOSTANDARD LVCMOS33 } [get_ports { LED[1]
 | LUTs | | ___ |
 | Timing (WNS) | Above 0 ns | ___ ns |
 
+-- here --
+
 ## What I changed from the book, and why
 
 - The book's Listing 10.17 divides by 2, 4 and 8. Mine counts to an exact number, to get exactly 1 Hz.
