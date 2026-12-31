@@ -11,6 +11,7 @@ A controller built in Verilog on the Nexys A7-100T, one stage at a time.
 | 1 | Switches turn on LEDs | [Open Stage 1](stage1_upload/README.md) |
 | 2 | Blinks an LED once per second | [Open Stage 2](stage2_clock_divider/README.md) |
 | 3 | Shows LOAd on the 7-segment display | [Open Stage 3](stage3_7segement/README.md) |
+| 4 | Button changes LOAd to LOAdEd | [Open Stage 4](stage4_Button_%26_FSM/README.md) |
 
 ---
 
@@ -51,5 +52,20 @@ Lights one digit at a time, so fast that the word LOAd looks steady.
 ---
 
 ## Next step
-
 Stage 4: use the centre button (BTNC) and a state machine to change the word.
+
+## Stage 4: Button and state machine
+
+The switches pick a word, and the centre button (BTNC) sends it.
+
+![State diagram: IDLE, SEND, WAIT, SHOW](stage4_Button_%26_FSM/images/state-diagram.png)
+
+**On the board:** put SW0 up to show LOAd. Press BTNC, and after 1 second it changes to LOAdEd.
+
+![Board demo in five numbered steps](stage4_Button_%26_FSM/images/board-demo.jpg)
+
+---
+
+## Next step
+
+Stage 5: send the command to a second board over SPI, and read the reply.
