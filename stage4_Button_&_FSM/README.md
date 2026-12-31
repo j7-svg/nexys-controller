@@ -37,7 +37,7 @@ This is the brain of the controller. In Stage 5, the same button press will send
 
 There are three steps: build the design on the PC, load it onto the board, then use it.
 
-![Three steps: build top.bit, load it until DONE lights, then use the board](build-load-use.png)
+![Three steps: build top.bit, load it until DONE lights, then use the board](images/build-load-use.png)
 
 ### Step 1: Build the bitstream (on the PC)
 
@@ -53,7 +53,7 @@ Vivado saves the file as `top.bit`, inside the project folder: `stage4_button_fs
 
 First set up the board like this:
 
-![Nexys A7 setup: JP1 on JTAG, USB in PROG UART, JP3 on USB, power on, JP2 left alone](board-setup.jpg)
+![Nexys A7 setup: JP1 on JTAG, USB in PROG UART, JP3 on USB, power on, JP2 left alone](images/board-setup.jpg)
 
 Then, in Vivado's Hardware Manager:
 
@@ -68,7 +68,7 @@ The board forgets the design when the power goes off. To use it again, repeat St
 
 Follow the numbers 1 to 5.
 
-![Board demo: 1 power light, 2 DONE light, 3 SW0 up, 4 LOAd on the display, 5 press BTNC](board-demo.jpg)
+![Board demo: 1 power light, 2 DONE light, 3 SW0 up, 4 LOAd on the display, 5 press BTNC](images/board-demo.jpg)
 
 *This photo is from Stage 3, so SW0 is still down in it. In Stage 4, LOAd only appears when SW0 is up.*
 
@@ -103,7 +103,7 @@ SW2 and SW3 are connected but have no word yet, so they show blank.
 
 A state machine is a list of steps. It is always in exactly one step, and it moves on when something happens.
 
-![State diagram: IDLE, SEND, WAIT, SHOW](state-diagram.png)
+![State diagram: IDLE, SEND, WAIT, SHOW](images/state-diagram.png)
 
 | State | What it does | Moves on when |
 | --- | --- | --- |
@@ -195,11 +195,11 @@ endmodule                                     // end of button.v
 
 This is the Vivado schematic of `top.v`. Each coloured box is one job. The signal travels from left to right: button, state machine, word, display.
 
-![Schematic of top.v with nine numbered sections](schematic-overview.png)
+![Schematic of top.v with nine numbered sections](images/schematic-overview.png)
 
 ### Left half: the button and the state machine
 
-![Close-up of sections 1 to 5](schematic-part1.png)
+![Close-up of sections 1 to 5](images/schematic-part1.png)
 
 | No. | Section | Blocks in Vivado | What it does | Code that made it |
 | --- | --- | --- | --- | --- |
@@ -211,7 +211,7 @@ This is the Vivado schematic of `top.v`. Each coloured box is one job. The signa
 
 ### Right half: the word and the display
 
-![Close-up of sections 6 to 9](schematic-part2.png)
+![Close-up of sections 6 to 9](images/schematic-part2.png)
 
 | No. | Section | Blocks in Vivado | What it does | Code that made it |
 | --- | --- | --- | --- | --- |
@@ -254,7 +254,7 @@ The testbench uses tiny numbers, so the whole test takes about 1000 ns: 4 ticks 
 
 This is the working result, after all the fixes below. It matches the table.
 
-![Working waveform with labels](waveform-after-fix.png)
+![Working waveform with labels](images/waveform-after-fix.png)
 
 ## Errors and what I learned
 
@@ -270,13 +270,13 @@ This is the working result, after all the fixes below. It matches the table.
 
 Errors 1 and 2 were in the same file:
 
-![button.v with both mistakes marked](button-code-errors.png)
+![button.v with both mistakes marked](images/button-code-errors.png)
 
 ### Error 1: the button did nothing
 
 **What I saw.** The simulation ran with no error message, but `press` was flat at 0 and `state` never left 0.
 
-![Waveform before the fix](error1-waveform-before-fix.png)
+![Waveform before the fix](images/error1-waveform-before-fix.png)
 
 *Some rows of the waveform are hidden to keep the picture small.*
 
@@ -289,7 +289,7 @@ Errors 1 and 2 were in the same file:
 
 **The cause.** I had written the wrong name on one line.
 
-![Signal path before and after the fix](error1-signal-path.png)
+![Signal path before and after the fix](images/error1-signal-path.png)
 
 `press` is the last signal in the chain and `s2` is near the start. Joining them made a loop that began at 0 and could never change. The real button stopped at `s1`.
 
@@ -327,7 +327,7 @@ It is `DELAY - 1` because counting starts at 0: from 0 to 649,999 is 650,000 tic
 
 **What I saw.** In the Sources panel, `button` and `display` were beside `top` instead of inside it.
 
-![Sources panel before top.v was finished](error3-hierarchy.png)
+![Sources panel before top.v was finished](images/error3-hierarchy.png)
 
 **The cause.** Vivado builds this tree by reading the code. A file only moves under `top` when `top.v` has a line that uses it.
 
@@ -342,13 +342,13 @@ display #(.TICKS(TICKS)) u_display (.clk(CLK100MHZ), .text(text), .seg(seg), .an
 
 Errors 4 and 5 were both in `top.v`:
 
-![top.v with both mistakes marked](top-code-errors.png)
+![top.v with both mistakes marked](images/top-code-errors.png)
 
 ### Error 4: press turned red
 
 **What I saw.** After I fixed Error 1, `press` was no longer flat at 0. It turned red at 65 ns and stayed red.
 
-![Waveform with press shown as X](error4-waveform-x.png)
+![Waveform with press shown as X](images/error4-waveform-x.png)
 
 **What red means.** X means unknown. The simulator cannot tell if the signal is 0 or 1. The usual cause is a wire that is not connected to anything.
 
@@ -409,7 +409,7 @@ input  wire [3:0] code,   // right: 0 to 15
 
 **The cause.** Only the last step had run again. The file times showed it:
 
-![Build steps before and after: at first only the bitstream was new, then every step was new](error7-old-build.png)
+![Build steps before and after: at first only the bitstream was new, then every step was new](images/error7-old-build.png)
 
 Vivado had also given two warnings when it first built the design:
 
