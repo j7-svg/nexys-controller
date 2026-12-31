@@ -6,9 +6,97 @@ This stage shows the word **LOAd** on the right-hand four digits of the Nexys A7
 - **Tool:** Vivado 2026.1
 - **Language:** Verilog
 
+## Contents
+
+- [The idea](#the-idea)
+- [How to use it](#how-to-use-it)
+- [The code](#the-code)
+- [The pin file](#the-pin-file)
+- [The circuit](#the-circuit)
+- [The simulation code](#the-simulation-code)
+- [The simulation](#the-simulation)
+- [Result on the board](#result-on-the-board)
+- [Letter patterns](#letter-patterns)
+- [Files](#files)
+- [What I changed from the book](#what-i-changed-from-the-book)
+- [Problems and fixes](#problems-and-fixes)
+- [Next step](#next-step)
+- [Reference](#reference)
+
 ## The idea
 
 All eight digits share the same segment wires. If every digit were on, they would all show the same letter. So the design lights **one digit at a time**, for 1 ms each. This is too fast to see, so the word looks steady.
+
+## How to use it
+
+There are three steps: build the design on the PC, load it onto the board, then demo it.
+
+![Three steps: build top.bit, load it until DONE lights, then demo it on the board](build-load-demo.png)
+
+### Step 1: Build the bitstream (on the PC)
+
+The bitstream is the file that turns the FPGA into this circuit.
+
+**First time only:** create a project as in [Stage 0](../stage0_fpga_setup/README.md). Then click **Add Sources** and add each file in the right place:
+
+| File | Add it as |
+| --- | --- |
+| `Build/top.v` | Design source |
+| `Build/letters.v` | Design source |
+| `Build/Nexys-A7-100T-Master.xdc` | Constraints |
+| `Build/tp_top.v` | Simulation source (only needed for the simulation) |
+
+**Then build it:**
+
+1. Open the project in Vivado.
+2. Click **Run Synthesis**, then **OK**, and wait for it to finish.
+3. Click **Generate Bitstream**, then **Yes**, then **OK**. Wait a few minutes.
+4. When it finishes, choose **Open Hardware Manager** and click **OK**.
+
+Vivado saves the file as `top.bit`, inside the project folder: `stage3_seven_segment.runs\impl_1\top.bit`.
+
+Run synthesis again after every change to the code. If you do not, the board can keep showing the old design.
+
+### Step 2: Load it onto the board (over USB)
+
+First set up the board like this:
+
+![Nexys A7 setup with each jumper and connector labelled](../stage0_fpga_setup/02-board-setup.png)
+
+Then, in Vivado's Hardware Manager:
+
+1. Click **Open Target**, then **Auto Connect**. The chip `xc7a100t_0` appears.
+2. Click **Program Device**. Check that the file is `top.bit` from this project.
+3. Click **Program**.
+4. The green **DONE** light comes on. The design is now running on the board.
+
+The board forgets the design when the power goes off. To use it again, repeat Step 2. You do not need to build it again.
+
+### Step 3: Demo it (on the board)
+
+There is nothing to press. Follow the numbers 1 to 3.
+
+![Board demo: 1 power light, 2 DONE light, 3 LOAd on the display](board-demo.jpg)
+
+| No. | Do this | You should see | If not |
+| --- | --- | --- | --- |
+| 1 | Look at the power light | Red | Check the USB cable, JP3 on USB, and the power switch |
+| 2 | Look at DONE | Green | The design is not loaded. Repeat Step 2 |
+| 3 | Look at the right-hand four digits | **LOAd**, steady | See the table below |
+
+| If the display shows this | Check this |
+| --- | --- |
+| Every segment on, on all eight digits | The wrong `top.bit` is loaded. Load the one from this project |
+| Nothing at all | The `AN` lines in the pin file |
+| Letters with the wrong shape | The order of `CA` to `CG` in `top.v` and in the pin file |
+
+### Good to know
+
+| If you do this | This happens | Why |
+| --- | --- | --- |
+| Move a switch or press a button | Nothing | The design has only one input, the clock |
+| Look closely at the far-left digit | You may see a very faint **d** | The far-left digit is lit just before the **d** on the right. It probably takes a moment to switch off, so a little of the next letter shows. This is called ghosting |
+
 
 ## The code
 
@@ -187,6 +275,14 @@ endmodule
 
 ![Nexys A7 showing LOAd on the right-hand four digits, with labels](board-labelled.jpg)
 
+**The numbers from Vivado**
+
+| Measure | Result | What it means |
+| --- | --- | --- |
+| LUTs | 16 of 63,400 | The logic uses about 0.03% of the chip |
+| Flip-flops | 20 of 126,800 | 17 for `count` and 3 for `digit` |
+| Timing (WNS) | 6.101 ns | Above 0, so the design is fast enough for the 100 MHz clock |
+
 ## Letter patterns
 
 The bits are in the order `g f e d c b a`. 0 = lit, 1 = off.
@@ -203,10 +299,10 @@ The bits are in the order `g f e d c b a`. 0 = lit, 1 = off.
 
 | File | What it is |
 | --- | --- |
-| `top.v` | Counter, digit number and display connections |
-| `letters.v` | Letter to 7-segment patterns |
-| `tp_top.v` | Testbench for the simulation |
-| `Nexys-A7-100T-Master.xdc` | Pin file with the clock and display pins switched on |
+| `Build/top.v` | Counter, digit number and display connections |
+| `Build/letters.v` | Letter to 7-segment patterns |
+| `Build/tp_top.v` | Testbench for the simulation |
+| `Build/Nexys-A7-100T-Master.xdc` | Pin file with the clock and display pins switched on |
 
 ## What I changed from the book
 
@@ -223,9 +319,10 @@ The bits are in the order `g f e d c b a`. 0 = lit, 1 = off.
 
 ## Next step
 
-Stage 4: use the centre button (BTNC) and a state machine to change the word.
+[Stage 4](../stage4_Button_%26_FSM/README.md): use the centre button (BTNC) and a state machine to change the word.
 
 ## Reference
 
 C. Ünsalan and B. Tar, *Digital System Design with FPGA: Implementation Using Verilog and VHDL*. New York, NY, USA: McGraw-Hill Education, 2017.
+
 The labels on the pictures were added with the help of AI.
