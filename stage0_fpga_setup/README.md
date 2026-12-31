@@ -94,10 +94,10 @@ The `.xdc` file links the names in the Verilog code to the real pins on the boar
 
 ## Done when
 
-- [ ] The red power LED is on
-- [ ] JP1 is set to JTAG
-- [ ] The pin file is saved
-- [ ] The Vivado project opens with part `xc7a100tcsg324-1`
+The red power LED is on
+JP1 is set to JTAG
+The pin file is saved
+The Vivado project opens with part `xc7a100tcsg324-1`
 
 ## Next step
 
