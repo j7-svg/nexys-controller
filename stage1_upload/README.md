@@ -126,9 +126,9 @@ For example, `SW[0]` is pin J15 and `LED[0]` is pin H17. The names must match th
 
 ## How Vivado turns my Verilog into hardware
 
-![Animation of Verilog becoming LUT bits inside an FPGA](verilog-to-fpga.gif)
+![Animation of Verilog becoming LUT bits inside an FPGA](verilog-to-fpga_1.gif)
 
-[Watch the full-quality video](verilog-to-fpga.mp4)
+[Watch the full-quality video](verilog-to-fpga_1.mp4)
 
 *Simplified: a real LUT on the Nexys A7 has 6 inputs and 64 cells. This drawing shows 2 inputs and 4 cells.*
 
