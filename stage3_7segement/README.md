@@ -15,6 +15,7 @@ This stage shows the word **LOAd** on the right-hand four digits of the Nexys A7
 - [The circuit](#the-circuit)
 - [The simulation code](#the-simulation-code)
 - [The simulation](#the-simulation)
+- [Inside the FPGA](#inside-the-fpga)
 - [Result on the board](#result-on-the-board)
 - [Letter patterns](#letter-patterns)
 - [Files](#files)
@@ -265,6 +266,14 @@ endmodule
 - Digit 0 is on the right. The letters appear as d, A, O, L in time, but read **LOAd** from left to right.
 - The simulation uses 4 ticks per digit (40 ns) to keep it short. The board uses 100,000 ticks (1 ms).
 
+## Inside the FPGA
+
+Only one digit is on at a time. It moves so fast that the word LOAd looks steady.
+
+![Animation of one digit lighting at a time to show LOAd](stage3-7-segment.gif)
+
+[Watch the full-quality video](stage3-7-segment.mp4)
+
 ## Result on the board
 
 | No. | What you see | What it means |
@@ -303,6 +312,7 @@ The bits are in the order `g f e d c b a`. 0 = lit, 1 = off.
 | `Build/letters.v` | Letter to 7-segment patterns |
 | `Build/tp_top.v` | Testbench for the simulation |
 | `Build/Nexys-A7-100T-Master.xdc` | Pin file with the clock and display pins switched on |
+| `stage3-7-segment.gif` and `.mp4` | Animation of the design inside the FPGA |
 
 ## What I changed from the book
 
@@ -325,4 +335,4 @@ The bits are in the order `g f e d c b a`. 0 = lit, 1 = off.
 
 C. Ünsalan and B. Tar, *Digital System Design with FPGA: Implementation Using Verilog and VHDL*. New York, NY, USA: McGraw-Hill Education, 2017.
 
-The labels on the pictures were added with the help of AI.
+The labels on the pictures and the animation were made with the help of AI.
