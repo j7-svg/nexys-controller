@@ -103,6 +103,14 @@ The `.xdc` file links the names in the Verilog code to the real pins on the boar
 
 Stage 1: switches to LEDs.
 
+## What happens next: Verilog to hardware
+
+This is what Vivado does with the code in every stage after this one.
+
+![Animation of Verilog becoming LUT bits inside an FPGA](verilog-to-fpga_1.gif)
+
+[Watch the full-quality video](verilog-to-fpga_1.mp4)
+
 ## References
 
 - C. Ünsalan and B. Tar, *Digital System Design with FPGA: Implementation Using Verilog and VHDL*. New York, NY, USA: McGraw-Hill Education, 2017.
