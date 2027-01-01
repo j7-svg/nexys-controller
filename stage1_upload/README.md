@@ -124,13 +124,13 @@ There is no clock and no memory in this design. Those start in Stage 2.
 
 For example, `SW[0]` is pin J15 and `LED[0]` is pin H17. The names must match the code exactly, including capital letters.
 
-## How Vivado turns my Verilog into hardware
+## Inside the FPGA
 
-![Animation of Verilog becoming LUT bits inside an FPGA](verilog-to-fpga_1.gif)
+Each switch is wired straight to its LED, so the design uses 0 LUTs and 0 flip-flops.
 
-[Watch the full-quality video](verilog-to-fpga_1.mp4)
+![Animation of switches wired straight to LEDs](stage1-switches-to-leds.gif)
 
-*Simplified: a real LUT on the Nexys A7 has 6 inputs and 64 cells. This drawing shows 2 inputs and 4 cells.*
+[Watch the full-quality video](stage1-switches-to-leds.mp4)
 
 ## Result on the board
 
