@@ -14,6 +14,7 @@ Part of my Nexys A7 controller. The design counts ticks of the 100 MHz board clo
 - [The simulation code](#the-simulation-code)
 - [The pin file](#the-pin-file)
 - [The circuit](#the-circuit)
+- [Inside the FPGA](#inside-the-fpga)
 - [Problem and fix](#problem-and-fix)
 - [Results](#results)
 - [What I changed from the book, and why](#what-i-changed-from-the-book-and-why)
@@ -28,6 +29,7 @@ Part of my Nexys A7 controller. The design counts ticks of the 100 MHz board clo
 | `testBench_clk.v` | Testbench, run with `HALF = 5` |
 | `Nexys-A7-100T-Master.xdc` | Pin file: clock, LED0 and LED1 switched on |
 | `clock_divider_video.MOV` | Video of LED0 blinking on the board |
+| `stage2-clock-divider.gif` and `.mp4` | Animation of the design inside the FPGA |
 
 ## How to use it
 
@@ -183,6 +185,14 @@ set_property -dict { PACKAGE_PIN K15   IOSTANDARD LVCMOS33 } [get_ports { LED[1]
 
 ![Schematic with a comment for each block](clock_divider_schematic.png)
 
+## Inside the FPGA
+
+The counter adds 1 on every clock tick. At the last count, it goes back to 0 and flips the LED.
+
+![Animation of the counter flipping LED0](stage2-clock-divider.gif)
+
+[Watch the full-quality video](stage2-clock-divider.mp4)
+
 ## Problem and fix
 
 | Problem | Cause | Fix |
@@ -229,5 +239,4 @@ These numbers are from Vivado's reports:
 ## Sources and help
 
 - C. Ünsalan and B. Tar, *Digital System Design with FPGA: Implementation Using Verilog and VHDL*. McGraw-Hill Education, 2017.
-- I used Claude (AI) for guidance and to add the comments to the images.
-
+- I used Claude (AI) for guidance and to add the
