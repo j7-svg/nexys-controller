@@ -19,9 +19,13 @@ This is the brain of the controller. In Stage 5, the same button press will send
 7. [The circuit](#the-circuit)
 8. [The simulation](#the-simulation)
 9. [Errors and what I learned](#errors-and-what-i-learned)
-10. [Result on the board](#result-on-the-board)
-11. [Design notes](#design-notes)
-12. [How to build this yourself](#how-to-build-this-yourself)
+10. [Inside the FPGA](#inside-the-fpga)
+11. [Result on the board](#result-on-the-board)
+12. [Design notes](#design-notes)
+13. [How to build this yourself](#how-to-build-this-yourself)
+14. [What I changed from the book](#what-i-changed-from-the-book)
+15. [Next step](#next-step)
+16. [Reference and help](#reference-and-help)
 
 ## What it does
 
@@ -43,9 +47,12 @@ There are three steps: build the design on the PC, load it onto the board, then 
 
 The bitstream is the file that turns the FPGA into this circuit.
 
-1. Open the project in Vivado.
-2. Click **Generate Bitstream**, then **Yes**, then **OK**. Wait a few minutes.
-3. When it finishes, choose **Open Hardware Manager** and click **OK**.
+1. Open the project in Vivado. First time only: follow [How to build this yourself](#how-to-build-this-yourself).
+2. Click **Run Synthesis**, then **OK**, and wait for it to finish.
+3. Click **Generate Bitstream**, then **Yes**, then **OK**. Wait a few minutes.
+4. When it finishes, choose **Open Hardware Manager** and click **OK**.
+
+Run synthesis again after every change to the code. If you do not, the board can keep showing the old design (see Error 7).
 
 Vivado saves the file as `top.bit`, inside the project folder: `stage4_button_fsm.runs\impl_1\top.bit`.
 
@@ -123,6 +130,8 @@ The button cannot go straight into the state machine. It has to be cleaned first
 
 ## The files
 
+The code and the pin file are in the `FPGA_Code` folder.
+
 | File | Job |
 | --- | --- |
 | `top.v` | Main design: the state machine, and which word to show |
@@ -131,6 +140,7 @@ The button cannot go straight into the state machine. It has to be cleaned first
 | `letters.v` | Turns a letter code into 7 segments |
 | `tb_top.v` | Testbench with a bouncy button |
 | `Nexys-A7-100T-Master.xdc` | Pin file: clock, SW0 to SW3, display and BTNC |
+| `stage4-button-fsm.gif` and `.mp4` | Animation of the design inside the FPGA |
 
 ```text
 top
@@ -428,6 +438,14 @@ Vivado had also given two warnings when it first built the design:
 - If the board does not change after a fix, check when synthesis last ran.
 - Read the warnings. Vivado had found Error 6 before I did.
 
+## Inside the FPGA
+
+One bouncy press becomes one clean pulse, and the state machine moves through its steps.
+
+![Animation of a button press moving the state machine](stage4-button-fsm.gif)
+
+[Watch the full-quality video](stage4-button-fsm.mp4)
+
 ## Result on the board
 
 Everything works on the real board.
@@ -496,4 +514,4 @@ Stage 5: send the command over SPI and read the reply.
 
 [1] C. Ünsalan and B. Tar, *Digital System Design with FPGA: Implementation Using Verilog and VHDL*. New York, NY, USA: McGraw-Hill Education, 2017.
 
-I used Claude (AI) for guidance, to help write this page, and to draw and label the pictures.
+I used Claude (AI) for guidance, to help write this page, to draw and label the pictures, and to make the animation.
