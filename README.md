@@ -108,8 +108,8 @@ Stage 5: send the command to a second board over SPI, and read the reply.
 
 ## Build tracker and AI use
 
-- **[Open the build tracker](https://j7-svg.github.io/nexys-controller/AI_helper/)**
-- **[How I used AI](AI_helper/README.md)**
-- **[Prompt to recreate this project](AI_helper/PROMPT.md)**
+- **[Open the build tracker](https://j7-svg.github.io/nexys-controller/AI_helper%20folder/)**
+- **[How I used AI](AI_helper%20folder/README.md)**
+- **[Prompt to recreate this project](AI_helper%20folder/PROMPT.md)**
 
 ---
